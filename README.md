@@ -1,56 +1,59 @@
- # 🧮 Flutter Calculator App
+# Calculator App
 
-A simple and elegant **Calculator App** built using **Flutter**.  
-Performs basic arithmetic operations with a clean and responsive UI.
+A Flutter calculator with a clean, responsive interface. You build an expression on screen and evaluate it, with a blinking cursor and press feedback on the keys.
 
----
+![Flutter](https://img.shields.io/badge/Flutter-172033?style=flat-square) ![Dart](https://img.shields.io/badge/Dart-172033?style=flat-square) ![ScreenUtil](https://img.shields.io/badge/ScreenUtil-172033?style=flat-square)
 
-## 🚀 Features
-- Perform basic operations: addition, subtraction, multiplication, and division.  
-- Clear (`C`) and Accumulator (`AC`) buttons for easy corrections.  
-- Real-time expression display and result evaluation.  
-- Responsive layout using **flutter_screenutil** for all device sizes.  
-- Smooth UI with interactive button animations.  
-- Built using **Flutter BLoC** for state management.
+## Features
 
----
+- Build an arithmetic expression by tapping the keys and evaluate it with `=` (parsed and evaluated by `math_expressions`).
+- **C** clears the display and the result.
+- **AC** takes the last result and puts it back in the display as the start of a new expression.
+- Blinking cursor on the display line, and a separate line for the result.
+- Reusable `CustomButton` widget with a `flex` value so keys can span wider columns.
+- Responsive sizing with `flutter_screenutil`, and a small color/text theme in `lib/core/theme`.
 
-## 🧠 Tech Stack
-- **Flutter** (Dart)  
-- **math_expressions** → Parsing & evaluating expressions  
-- **flutter_screenutil** → Responsive design for all screens  
+## Tech stack
 
----
+Flutter, Dart, `math_expressions` (expression parsing and evaluation), `flutter_screenutil` (responsive sizing).
 
-## ⚙️ How to Run (Source Code)
-1. Clone this repository:
-   ```bash
-      git clone https://github.com/yourusername/flutter_calculator.git
+State is handled with `setState` in the calculator screen — there is no state-management package in this project.
 
-2. Navigate to the project folder
-   ```bash
-   cd flutter_calculator
+## Project structure
 
-4. Get dependencies
-   ```bash
-     flutter pub get
+```text
+lib/
+  main.dart
+  calculator_app.dart                                   app widget and theme
+  core/theme/app_color.dart, app_text.dart              colors and text styles
+  features/calculation/presentation/
+    calculator_screen.dart                              display, keypad and logic
+    widgets/custom_button.dart                          calculator key
+Apk/app-release.apk                                     prebuilt Android build
+```
 
-6. Run the app
-   ```bash
-    flutter run   
+## Run locally
 
----
+### Requirements
 
-## Run the App (APK) on the mobile 
-1. Go to the APK Directory
-2. Click on app-release.apk
-3. Click on view row
+- Flutter SDK with Dart compatible with `^3.8.1` (the constraint in `pubspec.yaml`).
+- A configured Android emulator or connected device.
 
----
+```bash
+git clone https://github.com/Mo123elsayed/calculator_app.git
+cd calculator_app
+flutter pub get
+flutter run
+```
 
-# 💡 Author
+### Install the prebuilt APK
 
-## Muhammed Elsayed
-💻 Flutter Developer | Passionate about clean UI and efficient code
+`Apk/app-release.apk` in this repository is a release build you can install directly on an Android device.
 
-📧 Email: [muhammed.elsayed.usc@gmail.com]
+## Author
+
+Mohamed Elsayed — Junior Flutter Developer
+
+- Portfolio: [mo123elsayed.github.io/my-portofolio](https://mo123elsayed.github.io/my-portofolio/)
+- LinkedIn: [muhammedelsayed-dev](https://www.linkedin.com/in/muhammedelsayed-dev)
+- Email: muhammed.elsayed.usc@gmail.com
